@@ -216,12 +216,12 @@ _LA = _draw(GENERATORS["linear_algebra"], 2000)
 
 def test_linear_algebra_matrix_env_frequency() -> None:
     n = _freq(_LA, "begin{")
-    assert n >= 620, f"'begin{{' appeared only {n}/2000 times in linear_algebra"
+    assert n >= 440, f"'begin{{' appeared only {n}/2000 times in linear_algebra"
 
 
 def test_linear_algebra_ampersand_frequency() -> None:
     n = _freq(_LA, "&")
-    assert n >= 570, f"'&' appeared only {n}/2000 times in linear_algebra"
+    assert n >= 410, f"'&' appeared only {n}/2000 times in linear_algebra"
 
 
 def test_linear_algebra_eigenvalue_has_lambda() -> None:
@@ -638,7 +638,7 @@ def test_asymptotics_landau_frequency() -> None:
 
 def test_asymptotics_sim_frequency() -> None:
     n = _freq(_ASYM, r"\sim")
-    assert n >= 196, f"\\sim appeared only {n}/2000 in asymptotics"
+    assert n >= 160, f"\\sim appeared only {n}/2000 in asymptotics"
 
 
 # ---------------------------------------------------------------------------

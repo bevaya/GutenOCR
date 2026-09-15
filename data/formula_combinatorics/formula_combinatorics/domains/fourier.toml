@@ -1787,3 +1787,64 @@ latex = ""
   type         = "X"
   pool         = "SCALARS_POOL"
   exclude_from = ["cb"]
+
+# ---------------------------------------------------------------------------
+# Circle-group (\mathbb{T}) templates — Fourier analysis on ℝ/ℤ
+# ---------------------------------------------------------------------------
+
+[[pool]]
+name   = "CIRCLE_FUNC_POOL"
+values = ["f", "g", "h", '\phi', '\psi', '\varphi']
+
+[[pool]]
+name   = "CIRCLE_IDX_POOL"
+values = ["n", "k", "m", "j"]
+
+[[template]]
+name  = "fourier_series_circle_group"
+latex = ""
+
+  [[template.variants]]
+  name  = "circle_transform"
+  latex = '\hat{{{fn}}}(n) = \int_{{\mathbb{{T}}}} {fn}(x)\, e^{{-2\pi i n x}}\, dx'
+
+  [template.variants.slots.fn]
+  type = "S"
+  pool = "CIRCLE_FUNC_POOL"
+
+  [[template.variants]]
+  name  = "circle_inversion"
+  latex = '{fn}(x) = \sum_{{{idx} \in \mathbb{{Z}}}} \hat{{{fn}}}({idx})\, e^{{2\pi i {idx} x}},\quad x \in \mathbb{{T}}'
+
+  [template.variants.slots.fn]
+  type = "S"
+  pool = "CIRCLE_FUNC_POOL"
+
+  [template.variants.slots.idx]
+  type = "S"
+  pool = "CIRCLE_IDX_POOL"
+
+  [[template.variants]]
+  name  = "circle_l2_isometry"
+  latex = '\|{fn}\|_{{L^2(\mathbb{{T}})}}^2 = \sum_{{{idx} \in \mathbb{{Z}}}} |\hat{{{fn}}}({idx})|^2'
+
+  [template.variants.slots.fn]
+  type = "S"
+  pool = "CIRCLE_FUNC_POOL"
+
+  [template.variants.slots.idx]
+  type = "S"
+  pool = "CIRCLE_IDX_POOL"
+
+  [[template.variants]]
+  name  = "circle_convolution"
+  latex = '({fn} * {gn})(x) = \int_{{\mathbb{{T}}}} {fn}(y)\, {gn}(x - y)\, dy'
+
+  [template.variants.slots.fn]
+  type = "S"
+  pool = "CIRCLE_FUNC_POOL"
+
+  [template.variants.slots.gn]
+  type = "X"
+  pool = "CIRCLE_FUNC_POOL"
+  exclude_from = ["fn"]
