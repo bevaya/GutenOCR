@@ -53,7 +53,7 @@ from pathlib import Path
 
 import yaml
 
-_UA = "GutenOCR-fetch/1.0 (https://github.com/Roots-Automation/GutenOCR/; hunter.heidenreich@roots.ai)"
+_UA = "GutenOCR-fetch/1.0 (https://github.com/Bevaya/GutenOCR/; hunter.heidenreich@roots.ai)"
 _SLEEP = 2.0  # seconds between network requests
 
 
