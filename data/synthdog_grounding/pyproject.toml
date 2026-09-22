@@ -35,8 +35,8 @@ dependencies = [
 ]
 
 [project.urls]
-"Homepage" = "https://github.com/Roots-Automation/GutenOCR"
-"Bug Tracker" = "https://github.com/Roots-Automation/GutenOCR/issues"
+"Homepage" = "https://github.com/bevaya/GutenOCR"
+"Bug Tracker" = "https://github.com/bevaya/GutenOCR/issues"
 
 [tool.setuptools.packages.find]
 include = ["elements*", "layouts*"]
