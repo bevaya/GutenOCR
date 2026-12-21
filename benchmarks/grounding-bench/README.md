@@ -101,13 +101,13 @@ The benchmark data is not hosted in this repository. Run `runs/v1-pubmed.sh` to 
 
 ```bash
 # From the repo root:
-WORK_DIR=/mnt/research bash benchmarks/grounding-bench/runs/v1-pubmed.sh
+WORK_DIR=/mnt/mldata/gutenocr bash benchmarks/grounding-bench/runs/v1-pubmed.sh
 ```
 
 You can also override the tar path explicitly:
 
 ```bash
-WORK_DIR=/mnt/research PUBMED_TAR=/path/to/pubmed.tar bash benchmarks/grounding-bench/runs/v1-pubmed.sh
+WORK_DIR=/mnt/mldata/gutenocr PUBMED_TAR=/path/to/pubmed.tar bash benchmarks/grounding-bench/runs/v1-pubmed.sh
 ```
 
 The script:
