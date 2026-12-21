@@ -2,23 +2,23 @@
 # Reproduce GroundingBench v1 — PubMed tasks 1–4.
 #
 # Usage:
-#   WORK_DIR=/mnt/research bash runs/v1-pubmed.sh
+#   WORK_DIR=/mnt/mldata/gutenocr bash runs/v1-pubmed.sh
 #
 # Environment variables:
-#   WORK_DIR     Root directory for data and outputs (default: /mnt/research)
+#   WORK_DIR     Root directory for data and outputs (default: /mnt/mldata/gutenocr)
 #   PUBMED_TAR   Path to the pubmed tar file
-#                (default: $WORK_DIR/data/public/gutenocr-test/pubmed.tar)
+#                (default: $WORK_DIR/datasets-public/gutenocr-test/pubmed.tar)
 
 set -euo pipefail
 
 # Root of all data and generated outputs on this machine.
-WORK_DIR=${WORK_DIR:-/mnt/research}
+WORK_DIR=${WORK_DIR:-/mnt/mldata/gutenocr}
 
 # Absolute path to benchmarks/grounding-bench/ — used to locate repo scripts.
 REPO_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 
 # Source archive of PubMed pages to build the benchmark from.
-PUBMED_TAR=${PUBMED_TAR:-$WORK_DIR/data/public/gutenocr-test/pubmed.tar}
+PUBMED_TAR=${PUBMED_TAR:-$WORK_DIR/datasets-public/gutenocr-test/pubmed.tar}
 
 # Temporary directory where the tar is unpacked before sampling.
 STAGING=$WORK_DIR/grounding-bench/staging/pubmed
